@@ -104,7 +104,7 @@ watch(page, to => pageChanged(to))
   left: 0;
   margin: 10px 0;
   width: 100%;
-  transition: all 0.3s cubic-bezier(0.55, 0, 0.1, 1);
+  transition: opacity 0.3s cubic-bezier(0.55, 0, 0.1, 1), transform 0.3s cubic-bezier(0.55, 0, 0.1, 1);
 
   & ul {
     list-style-type: none;
@@ -124,7 +124,7 @@ watch(page, to => pageChanged(to))
 }
 
 .item-move, .item-enter-active, .item-leave-active {
-  transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
+  transition: opacity 0.5s cubic-bezier(0.55, 0, 0.1, 1), transform 0.5s cubic-bezier(0.55, 0, 0.1, 1);
 }
 
 .item-enter {
