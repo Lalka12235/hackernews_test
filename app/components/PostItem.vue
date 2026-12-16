@@ -25,8 +25,7 @@ defineProps<{
         <NuxtLink :to="'/item/' + item.id">{{ item.title }}</NuxtLink>
       </template>
     </span>
-    <br>
-    <span class="meta">
+    <div class="meta">
       <span
         v-if="item.type !== 'job'"
         class="by"
@@ -44,7 +43,7 @@ defineProps<{
       >
         <NuxtLink :to="'/item/' + item.id">{{ item.comments_count }} comments</NuxtLink>
       </span>
-    </span>
+    </div>
   </li>
 </template>
 
