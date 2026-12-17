@@ -43,7 +43,7 @@ async function saveTitle() {
     <NuxtLink to="/catalog" class="back-link">← Назад в каталог</NuxtLink>
     <p v-if="error || !item" class="detail-message">Запись не найдена или база данных не подключена.</p>
     <article v-else class="detail-card">
-      <img :src="`${item.image_url}?auto=format&fit=crop&w=1200&q=80`" :alt="item.title" width="1200" height="800" fetchpriority="high">
+      <img :src="`${item.image_url}?fm=webp&fit=crop&w=1200&q=80`" :alt="item.title" width="1200" height="800" fetchpriority="high">
       <div class="detail-card__content">
         <p class="eyebrow">Карточка товара · №{{ item.id }}</p>
         <h1>{{ item.title }}</h1>
@@ -60,7 +60,7 @@ async function saveTitle() {
 </template>
 
 <style>
-.detail-page { max-width: 900px; margin: 36px auto 80px; padding: 0 24px; color: #172033; }
+.detail-page { font-family: 'Inter', Arial, sans-serif; max-width: 900px; margin: 36px auto 80px; padding: 0 24px; color: #172033; }
 .back-link { display: inline-block; margin-bottom: 20px; color: #008b65; font-weight: 700; }
 .detail-card { overflow: hidden; border-radius: 20px; background: #fff; }
 .detail-card > img { display: block; width: 100%; max-height: 480px; object-fit: cover; }
