@@ -32,6 +32,7 @@ import { feedsInfo } from '~~/utils/api'
       >
         {{ list.title }}
       </NuxtLink>
+      <NuxtLink to="/catalog" :class="{ active: $route.path.startsWith('/catalog') }">Каталог</NuxtLink>
       <span class="github">
         <a
           href="https://github.com/nuxt/hackernews"
