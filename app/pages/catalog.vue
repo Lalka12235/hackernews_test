@@ -46,7 +46,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
         Не удалось загрузить каталог. Проверьте настройки подключения к базе данных.
       </p>
       <div v-else class="catalog-grid">
-        <article v-for="(item, index) in items" :key="item.id" class="catalog-card">
+        <article v-for="item in items" :key="item.id" class="catalog-card">
           <NuxtLink :to="`/catalog/${item.id}`" class="catalog-card__link">
             <img
               :src="`${item.image_url}?fm=webp&fit=crop&w=480&q=72`"
@@ -55,8 +55,8 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
               :alt="item.title"
               width="960"
               height="640"
-              :loading="index < 3 ? 'eager' : 'lazy'"
-              :fetchpriority="index === 0 ? 'high' : 'auto'"
+              loading="lazy"
+              decoding="async"
             >
             <div class="catalog-card__body">
               <h3>{{ item.title }}</h3>
@@ -71,8 +71,8 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
     <section class="media-section">
       <div>
         <p class="eyebrow">Медиа</p>
-        <h2>Видео о технологиях</h2>
-        <p>Видео не загружается до нажатия кнопки воспроизведения.</p>
+        <h2>Демонстрационное видео</h2>
+        <p>Видео загружается только после нажатия кнопки воспроизведения.</p>
       </div>
       <video
         controls
