@@ -51,7 +51,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
             <img
               :src="`${item.image_url}?fm=webp&fit=crop&w=480&q=72`"
               :srcset="`${item.image_url}?fm=webp&fit=crop&w=480&q=72 480w, ${item.image_url}?fm=webp&fit=crop&w=960&q=78 960w`"
-              sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 36px), 320px"
+              sizes="(max-width: 480px) calc(100vw - 28px), (max-width: 760px) calc(50vw - 31px), (max-width: 1168px) calc((100vw - 88px) / 3), 344px"
               :alt="item.title"
               width="960"
               height="640"
