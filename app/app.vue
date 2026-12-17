@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useServerHead({
-  htmlAttrs: { lang: 'en' },
+  htmlAttrs: { lang: 'ru' },
 })
 useSeoMeta({
   titleTemplate: 'Nuxt HN | %s',
@@ -20,8 +20,24 @@ useSeoMeta({
 </template>
 
 <style lang="postcss">
+@font-face {
+  font-family: 'Inter';
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/cyrillic-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/latin-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC;
+}
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 15px;
   background-color: #F4F4F5;
   margin: 0;
