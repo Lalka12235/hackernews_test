@@ -1,24 +1,20 @@
 export default defineNuxtConfig({
-  // https://nuxt.com/modules
   modules: [
     '@nuxthub/core',
     '@nuxt/eslint',
   ],
-
-  // https://devtools.nuxt.com
-  devtools: {
-    enabled: true,
-  },
+  devtools: { enabled: true },
   future: { compatibilityVersion: 4 },
-  hub: {
-    cache: true,
+  hub: { cache: true },
+  runtimeConfig: {
+    supabaseUrl: process.env.NUXT_SUPABASE_URL || '',
+    supabaseAnonKey: process.env.NUXT_SUPABASE_ANON_KEY || '',
   },
   postcss: {
     plugins: {
       'postcss-nesting': {},
     },
   },
-  // https://eslint.nuxt.com
   eslint: {
     config: {
       stylistic: {
