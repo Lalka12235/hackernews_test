@@ -7,23 +7,35 @@ create table if not exists public.catalog_items (
 
 alter table public.catalog_items enable row level security;
 
+drop policy if exists "Public can read catalog" on public.catalog_items;
 create policy "Public can read catalog"
 on public.catalog_items for select to anon, authenticated using (true);
 
+drop policy if exists "Public can update catalog titles" on public.catalog_items;
 create policy "Public can update catalog titles"
 on public.catalog_items for update to anon, authenticated
 using (true) with check (true);
 
-insert into public.catalog_items (title, description, image_url) values
-('Ноутбук для работы', 'Портативный компьютер для разработки, учёбы и повседневных задач.', 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853'),
-('Механическая клавиатура', 'Удобная клавиатура для длительной работы за компьютером.', 'https://images.unsplash.com/photo-1587829741301-dc798b83add3'),
-('Наушники', 'Наушники для музыки, видеозвонков и концентрации.', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e'),
-('Смартфон', 'Компактное устройство для связи, фото и приложений.', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9'),
-('Монитор', 'Большой экран для работы с текстом, кодом и графикой.', 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf'),
-('Фотоаппарат', 'Камера для съёмки фотографий и видео.', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32'),
-('Умные часы', 'Носимое устройство для уведомлений и повседневных задач.', 'https://images.unsplash.com/photo-1523275335684-37898b6baf30'),
-('Планшет', 'Мобильное устройство для чтения, заметок и просмотра видео.', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0'),
-('Игровой контроллер', 'Контроллер для управления в компьютерных играх.', 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08'),
-('Портативная колонка', 'Компактная акустика для прослушивания музыки.', 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1'),
-('Внешний накопитель', 'Дополнительное место для хранения резервных копий и файлов.', 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b'),
-('Микрофон', 'Микрофон для записи голоса, подкастов и онлайн-встреч.', 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc');
+-- Ограничиваем публичное изменение только полем title.
+revoke update on public.catalog_items from anon, authenticated;
+grant update (title) on public.catalog_items to anon, authenticated;
+
+insert into public.catalog_items (title, description, image_url)
+select seed.title, seed.description, seed.image_url
+from (values
+  ('Ноутбук для работы', 'Портативный компьютер для разработки, учёбы и повседневных задач.', 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853'),
+  ('Механическая клавиатура', 'Удобная клавиатура для длительной работы за компьютером.', 'https://images.unsplash.com/photo-1587829741301-dc798b83add3'),
+  ('Наушники', 'Наушники для музыки, видеозвонков и концентрации.', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e'),
+  ('Смартфон', 'Компактное устройство для связи, фото и приложений.', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9'),
+  ('Монитор', 'Большой экран для работы с текстом, кодом и графикой.', 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf'),
+  ('Фотоаппарат', 'Камера для съёмки фотографий и видео.', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32'),
+  ('Умные часы', 'Носимое устройство для уведомлений и повседневных задач.', 'https://images.unsplash.com/photo-1523275335684-37898b6baf30'),
+  ('Планшет', 'Мобильное устройство для чтения, заметок и просмотра видео.', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0'),
+  ('Игровой контроллер', 'Контроллер для управления в компьютерных играх.', 'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08'),
+  ('Портативная колонка', 'Компактная акустика для прослушивания музыки.', 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1'),
+  ('Внешний накопитель', 'Дополнительное место для хранения резервных копий и файлов.', 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b'),
+  ('Микрофон', 'Микрофон для записи голоса, подкастов и онлайн-встреч.', 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc')
+) as seed(title, description, image_url)
+where not exists (
+  select 1 from public.catalog_items existing where existing.title = seed.title
+);
