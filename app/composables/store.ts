@@ -37,18 +37,22 @@ export function fetchFeed(query: FeedQuery) {
   return reactiveLoad<Item[]>(
     () => getFeed(state.value, query),
     (items) => {
-      const ids = items.map(item => item.id)
+      const ids: number[] = []
+
+      for (const item of items) {
+        if (!item) continue
+
+        ids.push(item.id)
+
+        if (state.value.items[item.id]) {
+          Object.assign(state.value.items[item.id], item)
+        }
+        else {
+          state.value.items[item.id] = item
+        }
+      }
+
       state.value.feeds[feed][page] = ids
-      items
-        .filter(Boolean)
-        .forEach((item) => {
-          if (state.value.items[item.id]) {
-            Object.assign(state.value.items[item.id], item)
-          }
-          else {
-            state.value.items[item.id] = item
-          }
-        })
     },
     () => $fetch('/api/hn/feeds', { params: { feed, page } }),
     (state.value.feeds[feed][page] || []).map(id => state.value.items[id]),
