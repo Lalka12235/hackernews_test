@@ -22,7 +22,7 @@ useSeoMeta({
 <style lang="postcss">
 @font-face {
   font-family: 'Inter';
-  src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/cyrillic-400-normal.woff2') format('woff2');
+  src: url('https://fonts.bunny.net/inter/files/inter-cyrillic-400-normal.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -30,7 +30,7 @@ useSeoMeta({
 
 @font-face {
   font-family: 'Inter';
-  src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter@5.3.0/latin-400-normal.woff2') format('woff2');
+  src: url('https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
