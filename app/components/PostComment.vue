@@ -37,7 +37,7 @@ function pluralize(n: number) {
       </a>
     </div>
     <ul
-      v-if="open"
+      v-show="open"
       class="comment-children"
     >
       <PostComment
