@@ -24,7 +24,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
       </div>
       <img
         class="catalog-hero__image"
-        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=78"
+        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?fm=webp&fit=crop&w=1200&q=78"
         alt="Ноутбук на рабочем столе"
         width="1200"
         height="800"
@@ -49,8 +49,8 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
         <article v-for="(item, index) in items" :key="item.id" class="catalog-card">
           <NuxtLink :to="`/catalog/${item.id}`" class="catalog-card__link">
             <img
-              :src="`${item.image_url}?auto=format&fit=crop&w=480&q=72`"
-              :srcset="`${item.image_url}?auto=format&fit=crop&w=480&q=72 480w, ${item.image_url}?auto=format&fit=crop&w=960&q=78 960w`"
+              :src="`${item.image_url}?fm=webp&fit=crop&w=480&q=72`"
+              :srcset="`${item.image_url}?fm=webp&fit=crop&w=480&q=72 480w, ${item.image_url}?fm=webp&fit=crop&w=960&q=78 960w`"
               sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 36px), 320px"
               :alt="item.title"
               width="960"
@@ -77,7 +77,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
       <video
         controls
         preload="none"
-        poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=960&q=75"
+        poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?fm=webp&fit=crop&w=960&q=75"
         width="960"
         height="540"
         playsinline
@@ -90,7 +90,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
 </template>
 
 <style>
-.catalog-page { max-width: 1120px; margin: 34px auto 80px; padding: 0 24px; color: #172033; }
+.catalog-page { font-family: 'Inter', Arial, sans-serif; max-width: 1120px; margin: 34px auto 80px; padding: 0 24px; color: #172033; }
 .catalog-hero { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 36px; background: #fff; border-radius: 22px; overflow: hidden; }
 .catalog-hero__copy { padding: 42px; }
 .catalog-hero h1 { margin: 10px 0 14px; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.045em; }
