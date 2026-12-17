@@ -82,6 +82,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
         height="540"
         playsinline
       >
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
         <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
         Ваш браузер не поддерживает воспроизведение видео.
       </video>
