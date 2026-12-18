@@ -1,15 +1,17 @@
-export default defineEventHandler(async () => {
-  const config = useRuntimeConfig()
-  if (!config.supabaseUrl || !config.supabaseAnonKey) {
-    throw createError({ statusCode: 503, statusMessage: 'Supabase is not configured.' })
-  }
+import { catalogSupabaseFetch } from '../utils/catalog-supabase'
 
-  return await $fetch('/rest/v1/catalog_items', {
-    baseURL: config.supabaseUrl,
-    headers: {
-      apikey: config.supabaseAnonKey,
-      Authorization: `Bearer ${config.supabaseAnonKey}`,
+type CatalogItem = {
+  id: number
+  title: string
+  description: string
+  image_url: string
+}
+
+export default defineEventHandler(async (event) => {
+  return await catalogSupabaseFetch<CatalogItem[]>(event, '/catalog_items', {
+    query: {
+      select: 'id,title,description,image_url',
+      order: 'id.asc',
     },
-    query: { select: 'id,title,description,image_url', order: 'id.asc' },
   })
 })
