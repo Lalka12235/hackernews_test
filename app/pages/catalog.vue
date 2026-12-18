@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
+
 type CatalogItem = {
   id: number
   title: string
@@ -12,13 +14,21 @@ useSeoMeta({
 })
 
 const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/catalog')
+const selectedItemId = ref<number | null>(null)
+
+// The detail editor is downloaded only after the visitor opens a product card.
+const LazyCatalogDetail = defineAsyncComponent(() => import('~/components/CatalogDetailPanel.vue'))
+
+function openDetail(id: number) {
+  selectedItemId.value = id
+}
 </script>
 
 <template>
   <main class="catalog-page">
     <section class="catalog-hero">
       <div class="catalog-hero__copy">
-        <p class="eyebrow">Учебный проект · Лабораторная работа № 5</p>
+        <p class="eyebrow">Учебный проект · Лабораторная работа № 6</p>
         <h1>Каталог техники</h1>
         <p>Подборка устройств для работы, творчества и повседневных задач.</p>
       </div>
@@ -47,7 +57,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
       </p>
       <div v-else class="catalog-grid">
         <article v-for="item in items" :key="item.id" class="catalog-card">
-          <NuxtLink :to="`/catalog/${item.id}`" class="catalog-card__link">
+          <button type="button" class="catalog-card__link" @click="openDetail(item.id)">
             <img
               :src="`${item.image_url}?fm=webp&fit=crop&w=480&q=72`"
               :srcset="`${item.image_url}?fm=webp&fit=crop&w=480&q=72 480w, ${item.image_url}?fm=webp&fit=crop&w=960&q=78 960w`"
@@ -63,10 +73,16 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
               <p>{{ item.description }}</p>
               <span>Подробнее <span aria-hidden="true">→</span></span>
             </div>
-          </NuxtLink>
+          </button>
         </article>
       </div>
     </section>
+
+    <LazyCatalogDetail
+      v-if="selectedItemId !== null"
+      :item-id="selectedItemId"
+      @close="selectedItemId = null"
+    />
 
     <section class="media-section">
       <div>
@@ -105,7 +121,7 @@ const { data: items, pending, error } = await useFetch<CatalogItem[]>('/api/cata
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .catalog-card { min-width: 0; overflow: hidden; border-radius: 16px; background: #fff; transition: transform .18s ease, box-shadow .18s ease; }
 .catalog-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px #1a2a4514; }
-.catalog-card__link { display: block; color: inherit; }
+.catalog-card__link { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .catalog-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #e8edf2; }
 .catalog-card__body { padding: 18px; }
 .catalog-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
