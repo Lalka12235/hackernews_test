@@ -28,13 +28,6 @@ export default defineNuxtConfig({
     build: {
       minify: 'esbuild',
       cssMinify: true,
-      rollupOptions: {
-        output: {
-          entryFileNames: '_nuxt/[name]-[hash].js',
-          chunkFileNames: '_nuxt/[name]-[hash].js',
-          assetFileNames: '_nuxt/[name]-[hash][extname]',
-        },
-      },
     },
   },
   postcss: {
