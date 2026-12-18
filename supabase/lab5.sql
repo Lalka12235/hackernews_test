@@ -7,6 +7,8 @@ create table if not exists public.catalog_items (
 
 alter table public.catalog_items enable row level security;
 
+grant select on table public.catalog_items to anon, authenticated;
+
 drop policy if exists "Public can read catalog" on public.catalog_items;
 create policy "Public can read catalog"
 on public.catalog_items for select to anon, authenticated using (true);
